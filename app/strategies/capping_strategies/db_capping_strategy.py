@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 from sqlalchemy.orm import Session
-from app.strategies.capping_strategy import CappingStrategy
+from app.strategies.capping_strategies.capping_strategy import CappingStrategy
 from app.repositories.cap_repository import get_cap_amount
 
 class DBCappingStrategy(CappingStrategy):
