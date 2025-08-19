@@ -2,9 +2,10 @@
 import re
 
 AMOUNT_PATTERN = re.compile(
-    r"(?:Rs\.?|INR|₹)\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?)",
+    r"(?:Rs\.?|INR|₹)[\s:]*([\d,]+\.\d{2})",
     re.IGNORECASE
 )
+
 
 DATE_PATTERN = re.compile(
     r"(\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b|\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b)",

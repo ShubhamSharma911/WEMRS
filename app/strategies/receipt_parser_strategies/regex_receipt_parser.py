@@ -1,5 +1,3 @@
-# app/strategies/receipt_parser_strategies/regex_receipt_parser.py
-
 from app.utils.logger import get_logger
 from app.strategies.receipt_parser_strategies.base_receipt_parser import BaseReceiptParser
 from app.ocr.receipt_patterns import (
@@ -32,10 +30,18 @@ class RegexReceiptParser(BaseReceiptParser):
 
     @staticmethod
     def _extract_amount(text: str):
-        match = AMOUNT_PATTERN.search(text)
-        value = match.group(1) if match else None
-        logger.debug("Extracted amount: %s", value)
-        return value
+        matches = AMOUNT_PATTERN.findall(text)
+        if matches:
+            try:
+                # Remove commas and convert to float for comparison
+                amounts = [float(m.replace(",", "")) for m in matches]
+                max_amount = str(max(amounts))
+                logger.debug("Extracted amount (max from matches): %s", max_amount)
+                return max_amount
+            except Exception as e:
+                logger.warning("Error parsing amounts: %s", e)
+        logger.debug("No valid amount found")
+        return None
 
     @staticmethod
     def _extract_date(text: str):
